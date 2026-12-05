@@ -1,0 +1,30 @@
+{
+ "taurine|GO": {
+  "carbinolamine": -25.019640835482278,
+  "imine": -26.087094343274657,
+  "permanent": -47.371632436341315
+ },
+ "taurine|MGO": {
+  "carbinolamine": -24.51490184549766,
+  "imine": -24.098155536179547,
+  "permanent": -38.13185585932297
+ },
+ "taurine|MDA": {
+  "carbinolamine": -7.672536450303596,
+  "imine": -19.00836959723165
+ },
+ "lysine|GO": {
+  "carbinolamine": -23.304161307314644,
+  "imine": -22.866333751109778,
+  "permanent": -47.889268604278186
+ },
+ "lysine|MGO": {
+  "carbinolamine": -21.43965080266571,
+  "imine": -19.986501460309228,
+  "permanent": -36.30286294795587
+ },
+ "lysine|MDA": {
+  "carbinolamine": -2.8140668822816224,
+  "imine": -17.815785906914243
+ }
+}
