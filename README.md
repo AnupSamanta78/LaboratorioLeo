@@ -8,8 +8,8 @@ Independent research on how canning (retorting) wet dog food damages nutrients, 
 |---|---|---|
 | `step2_1/` | DFT of copper/iron + phosphate-catalysed sugar breakdown (routes A2, B2, C) | Complete |
 | `sqd_quantum/` | Cu–glyoxal sample-based quantum diagonalization on IBM `ibm_fez` (20 qubits) | Complete |
-| `step2_2/screening/` | xTB screening: glyoxal, methylglyoxal and malondialdehyde vs taurine and lysine | In progress |
-| `step2_2/pilot/` | DFT pilot: phosphate-catalysed lock-in step, taurine vs lysine | In progress |
+| `step2_2/screening/` | xTB screening: glyoxal, methylglyoxal and malondialdehyde vs taurine and lysine | Complete |
+| `step2_2/pilot/` | DFT pilot: phosphate-catalysed lock-in step, taurine vs lysine | Complete (preliminary results) |
 
 **Environment**
 - **Chemistry:** Python 3 with `pyscf`, `geometric`, `tblite`, `ase`.
