@@ -1,6 +1,6 @@
-# LaboratorioLeo: public results (Maillard pathway, Steps 2.1–2.2)
+# LaboratorioLeo: public results (Maillard pathway, Steps 2.1–2.2, quantum ladder)
 
-*Last updated: 6 December 2026. These are computational predictions, not laboratory measurements. Step 2.1 is complete. Step 2.2 is preliminary: its final, irreversible step is still being calculated.*
+*Last updated: 7 December 2026. These are computational predictions, not laboratory measurements. Steps 2.1 and 2.2 are complete. The 32-qubit quantum run is done; its exact classical check is pending.*
 
 ## In plain language
 
@@ -15,12 +15,12 @@ Using computer simulations of the molecules involved, including a run on an IBM 
 3. **Sugar breakdown needs help from another ingredient.** On its own the reaction barely runs. Phosphate, a common wet-food ingredient, makes it run easily.
 4. **A quantum computer reproduced the key result.** A 20-qubit calculation on IBM's `ibm_fez` processor matched the exact answer. This shows the method works and can be scaled up. It is not yet a case where the quantum computer beats a classical one.
 
-### Step 2.2: do the fragments hit taurine? (preliminary)
+### Step 2.2: do the fragments hit taurine? (complete)
 
 5. **Taurine reacts with the fragments just as readily as lysine does.** Both grab methylglyoxal and glyoxal instantly. Both can go on to form stable, damaged end products.
 6. **Taurine is more often "ready to react."** At canning temperature and the pH of canned food, about 21% of taurine molecules are in their reactive form, against about 3% of lysine. So **per molecule, taurine is roughly 7–8 times more likely to be hit**.
-7. **Phosphate makes the next step fast for both.** After the first hit, there is a step that moves the nutrient toward permanent damage. With phosphate present, it takes about a thousandth of a second for both taurine and lysine. We verified this with detailed calculations, and taurine's step is no slower than lysine's.
-8. **What this adds up to:** in a retorted can, **the share of taurine that gets damaged is estimated at about 7–8 times the share of lysine damaged**. Lysine is far more abundant in the food, so in absolute amounts lysine still takes more hits. But taurine starts from a much smaller supply, so proportionally it is hit harder.
+7. **Phosphate makes the next steps fast for both.** After the first hit, two more steps turn it into permanent damage: a "lock-in" step, then a final rearrangement that cannot be undone. With phosphate present, both take a small fraction of a second, for taurine and lysine alike. We verified every one of these steps with detailed calculations, and taurine's are no slower than lysine's; if anything they are slightly faster.
+8. **What this adds up to:** in a retorted can, **the share of taurine that gets permanently damaged is estimated at about 7–8 times the share of lysine damaged** (a conservative estimate). Lysine is far more abundant in the food, so in absolute amounts lysine still takes more hits. But taurine starts from a much smaller supply, so proportionally it is hit harder.
 
 **What this means:** these results point to ingredient choices that could reduce nutrient damage, and they all need to be tested in the lab:
 - the form of the copper and iron minerals (for example, bound forms that keep the metal away from sugars);
@@ -28,9 +28,9 @@ Using computer simulations of the molecules involved, including a run on an IBM 
 - the type and amount of phosphate;
 - antioxidants.
 
-They also suggest a new marker, **N-carboxyethyl-taurine**, that could be measured in canned food to test the prediction directly.
+They also predict a new marker, **N-carboxyethyl-taurine**: the permanent product of the damage, which has not been reported before and could be measured in canned food to test the prediction directly.
 
-**What this does not show:** how much taurine any particular food loses, or anything about the health of dogs eating it. The study covers chemistry inside the can only. The last step of Step 2.2 — the step that would make the taurine damage permanent — is still being calculated.
+**What this does not show:** how much taurine any particular food loses, or anything about the health of dogs eating it. The study covers chemistry inside the can only. It does not yet give absolute percentages lost per can; that needs the reaction-rate model, the next step on the roadmap.
 
 ---
 
@@ -82,7 +82,7 @@ They also suggest a new marker, **N-carboxyethyl-taurine**, that could be measur
 
 ---
 
-## Technical summary: Step 2.2 (preliminary)
+## Technical summary: Step 2.2 (complete)
 
 **Question.** Once glyoxal (GO), methylglyoxal (MGO) or malondialdehyde (MDA) forms, does it attack taurine as well as lysine, and is the damage permanent?
 
@@ -144,16 +144,31 @@ Lysine is 10–40× more abundant than taurine. So taurine captures about 0.2–
 - **Phosphate makes the step fast for both amines.** The catalysed barrier is about 18 kcal/mol, against 35–41 uncatalysed (xTB).
 - **Taurine's step is not slower than lysine's.** The −1.0 kcal/mol gap (about 3.5× faster) is within method uncertainty, especially as the two complexes carry different charges. The conservative reading is "comparable."
 
-### Combined estimate (preliminary)
+### D. The permanent step (`step2_2/permanent_step/`)
 
-The per-molecule hit rate (7.5×), combined with a lock-in step that is no slower, gives:
+**Reaction:** the H₂PO₄⁻-assisted 1,2-hydride shift (intramolecular Cannizzaro) from the hydrated ketimine to the N-carboxyethyl product. This is the accepted route to the lysine marker CEL.
 
-**the fraction of taurine damaged ≈ 7–8× the fraction of lysine damaged during retorting.**
+**Method:** the same as the pilot. Both transition states are verified, with the hydride caught midway between the two carbons.
 
-If the 3.5× intrinsic edge is real, the factor could be up to about 25×.
+| | ΔG‡ 25 °C | ΔG‡ 121 °C | ΔG rxn 121 °C | TS check | Half-life at 121 °C |
+|---|---|---|---|---|---|
+| Taurine → N-carboxyethyl-taurine | 19.5 | **19.5** | −13.4 | 953i cm⁻¹, 98% on H/C/C; H–C 1.53 / 1.35 Å | ~6 ms |
+| Lysine model → CEL analogue | 21.8 | **21.6** | −22.5 | 1023i cm⁻¹, 95%; H–C 1.51 / 1.37 Å | ~80 ms |
 
-**Open steps and caveats**
-- **The irreversible step is in progress.** The imine can still hydrolyse back (ΔG rxn ≈ 0). Permanence comes from the 1,2-hydride shift (intramolecular Cannizzaro) to N-carboxyethyl-taurine, the analogue of the lysine marker CEL.
+- **Both reactions are strongly downhill,** so the damage is irreversible for both.
+- **Both happen in a fraction of a second,** against a retort hold of 30–90 minutes.
+- **Taurine's step is about 14× faster** (−2.1 kcal/mol). That is within method uncertainty, so the conservative reading is "at least as fast."
+- **Method note:** the first taurine run found the proton hand-off (5.0 kcal/mol), not the hydride shift. A targeted follow-up scanned only the hydride and found the true transition state, so taurine and lysine are compared like for like. Both runs are in the folder.
+
+### Combined estimate
+
+Per molecule, taurine is **7.5× more likely to be hit**, and its lock-in and permanent steps are no slower than lysine's. Together, these give:
+
+**the share of taurine permanently damaged ≈ 7–8× the share of lysine damaged during retorting** (conservative).
+
+If taurine's faster follow-up steps (3.5× and 14×) are real, the factor would be higher.
+
+**Caveats**
 - **N-carboxyethyl-taurine and N-carboxymethyl-taurine:** a targeted search found no published report of either. If they form in retorted food, they would be new, measurable markers (LC-MS) of taurine damage.
 - **Corrections:** the pH inside the can at 121 °C is assumed, and glycine stands in for taurine's pKa temperature shift.
 - **Food data:** taurine levels come largely from dry diets.
@@ -162,14 +177,40 @@ If the 3.5× intrinsic edge is real, the factor could be up to about 25×.
 
 ---
 
+## Quantum ladder: 32 qubits on ibm_fez (7 December 2026)
+
+The same copper step as the 20-qubit validation, with the active space widened from 9 electrons in 10 orbitals to **15 electrons in 16 orbitals (32 qubits)**.
+
+**Run details**
+- **Job:** IBM `ibm_fez`, job `dcbbiuko36ts73d5f540`.
+- **Circuits:** two (reactant and transition state), 10,000 shots each.
+- **Size after transpiling:** depth about 470–490, with 832–885 two-qubit gates.
+- **Analysis:** SQD.
+
+**Where the unpaired electron sits (QPU-derived spin population)**
+
+| | On Cu | On sugar |
+|---|---|---|
+| Reactant | 0.75 | 0.21 |
+| Transition state | 0.17 | 0.81 |
+
+- **The electron transfer from sugar to copper (sugar oxidation) holds** in a model 60% larger. The 20-qubit run showed the same: Cu 0.76 → 0.09.
+- **The larger model captures more electron correlation:** both energies are about 45 mHa lower than at 20 qubits.
+- **Accuracy check pending:** the exact classical answer for this model (about 1.5 × 10⁸ determinants) is being computed now. Until it is in, the 32-qubit result has no accuracy figure.
+- **Framing:** at 32 qubits the exact answer is still within classical reach, so this run **validates** the workflow at a larger size. It is not quantum advantage.
+
+---
+
 ## Reproduce
 
 | Folder | Contents |
 |---|---|
 | `step2_1/` | DFT of the sugar-fragmentation routes |
-| `sqd_quantum/` | The quantum (SQD) calculation |
+| `sqd_quantum/` | The 20-qubit quantum (SQD) calculation |
 | `step2_2/screening/` | xTB screening scripts and their JSON outputs |
-| `step2_2/pilot/` | Step 2.2 DFT pilot (`build_pilot.py`, `run_pilot.sh`, `report_pilot.py`) |
+| `step2_2/pilot/` | Step 2.2 DFT pilot: the lock-in step (`build_pilot.py`, `run_pilot.sh`, `report_pilot.py`) |
+| `step2_2/permanent_step/` | Step 2.2 permanent step: the hydride shift (`build_cel.py`, `run_cel.sh`, `report_cel.py`; taurine follow-up `hydride_tau.py`, `report_hydride.py`) |
+| `sqd_quantum/sqd_cu_32q.py` | 32-qubit quantum run (see `README_32q.md`) |
 
 - **Software:** PySCF, geomeTRIC, tblite, ASE, RDKit, qiskit, qiskit-ibm-runtime, qiskit-addon-sqd, ffsim.
 - **Hardware used:** Google Cloud n2-standard-48; IBM Quantum Open Plan.
@@ -185,6 +226,6 @@ If the 3.5× intrinsic edge is real, the factor could be up to about 25×.
 - Effect of a canned wet diet on plasma AGEs in dogs: *J. Anim. Physiol. Anim. Nutr.* 2024, PMID 38279966
 
 ## How to cite
-LaboratorioLeo (2026). *Maillard chemistry in retorted wet dog food: metal-catalysed sugar fragmentation and taurine vs lysine capture (Steps 2.1–2.2).* https://github.com/AnupSamanta78/LaboratorioLeo
+LaboratorioLeo (2026). *Maillard chemistry in retorted wet dog food: metal-catalysed sugar fragmentation and permanent taurine vs lysine damage (Steps 2.1–2.2).* https://github.com/AnupSamanta78/LaboratorioLeo
 
 *Independent research. Not affiliated with any pet-food manufacturer.*
