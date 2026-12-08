@@ -1,6 +1,6 @@
 # LaboratorioLeo: public results (Maillard pathway, Steps 2.1–2.2, quantum ladder)
 
-*Last updated: 7 December 2026. These are computational predictions, not laboratory measurements. Steps 2.1 and 2.2 are complete. The 32-qubit quantum run is done; its exact classical check is pending.*
+*Last updated: 8 December 2026. These are computational predictions, not laboratory measurements. Steps 2.1 and 2.2 are complete, and the 32-qubit quantum run is validated against the exact answer.*
 
 ## In plain language
 
@@ -187,17 +187,26 @@ The same copper step as the 20-qubit validation, with the active space widened f
 - **Size after transpiling:** depth about 470–490, with 832–885 two-qubit gates.
 - **Analysis:** SQD.
 
-**Where the unpaired electron sits (QPU-derived spin population)**
+**Accuracy against the exact answer** (CASCI, about 1.5 × 10⁸ determinants)
 
-| | On Cu | On sugar |
+| | Exact (Ha) | SQD from ibm_fez (Ha) | Error |
+|---|---|---|---|
+| Reactant | −2131.325671 | −2131.323186 | 2.48 mHa |
+| Transition state | −2131.274120 | −2131.271278 | 2.84 mHa |
+| Barrier (TS − R) | 32.3 kcal/mol | 32.6 kcal/mol | **0.3 kcal/mol** |
+
+**Where the unpaired electron sits (spin population)**
+
+| | Exact: on Cu / on sugar | QPU-derived: on Cu / on sugar |
 |---|---|---|
-| Reactant | 0.75 | 0.21 |
-| Transition state | 0.17 | 0.81 |
+| Reactant | 0.75 / 0.21 | 0.75 / 0.21 |
+| Transition state | 0.18 / 0.80 | 0.17 / 0.81 |
 
-- **The electron transfer from sugar to copper (sugar oxidation) holds** in a model 60% larger. The 20-qubit run showed the same: Cu 0.76 → 0.09.
-- **The larger model captures more electron correlation:** both energies are about 45 mHa lower than at 20 qubits.
-- **Accuracy check pending:** the exact classical answer for this model (about 1.5 × 10⁸ determinants) is being computed now. Until it is in, the 32-qubit result has no accuracy figure.
-- **Framing:** at 32 qubits the exact answer is still within classical reach, so this run **validates** the workflow at a larger size. It is not quantum advantage.
+- **The QPU-derived barrier is within 0.3 kcal/mol of the exact value,** well inside chemical accuracy (1 kcal/mol).
+- **The spin populations match to within 0.01.** The electron transfer from sugar to copper (sugar oxidation) holds in a model 60% larger than the 20-qubit one.
+- **Absolute errors grew** from about 0.04 mHa at 20 qubits to about 2.5–2.8 mHa at 32 qubits, as expected for a space about 3,000× larger. They cancel in the barrier.
+- **Multireference character is moderate** (reactant 0.13, TS 0.17), which supports the DFT barrier.
+- **Framing:** the exact answer is still classically computable at 32 qubits, as this check shows. This run **validates** the workflow at a larger size; it is not quantum advantage.
 
 ---
 

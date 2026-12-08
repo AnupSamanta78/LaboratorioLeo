@@ -244,6 +244,8 @@ def main():
     g.add_argument("--local", action="store_true", help="simulate sampling locally (no QPU)")
     g.add_argument("--qpu", action="store_true", help="run on IBM Quantum hardware")
     g.add_argument("--job-id", default=None, help="reuse samples from a finished QPU job (no QPU time)")
+    g.add_argument("--samples", default=None, help="reuse QPU samples saved in a *_samples.npz file (no IBM login needed)")
+    ap.add_argument("--label", default="", help="text recorded with --samples, e.g. the job ID")
     g.add_argument("--build-only", action="store_true", help="build active spaces + circuits, print sizes, stop")
     g.add_argument("--dry-run", action="store_true", help="transpile for --backend and estimate QPU time; submits nothing")
     ap.add_argument("--skip-exact", action="store_true", help="skip exact CASCI (too big for a laptop at 32 qubits)")
@@ -298,6 +300,14 @@ def main():
         except Exception:
             usage = None
         mode = f"IBM QPU {job.backend().name}, job {a.job_id} (samples reused)"
+    elif a.samples:
+        z = np.load(a.samples)
+        for lab in ("R", "TS"):
+            raw = z[lab]
+            bits[lab] = (raw if raw.dtype == bool else
+                         np.array([[ch == "1" for ch in str(b)] for b in raw], dtype=bool))
+            print(f"   {lab}: {len(bits[lab])} saved bitstrings x {bits[lab].shape[1]} bits")
+        mode = f"IBM QPU samples from file {a.samples} {a.label}".strip()
     elif a.local:
         for i, lab in enumerate(("R", "TS")):
             bits[lab] = local_samples(data[lab], ops[lab], a.shots, a.noise, seed=11 + i)
@@ -399,7 +409,7 @@ def main():
     print("Verdict: " + verdict)
     out.update(barrier_kcal=dict(dft_gas=b_dft, casci=b_cas, sqd=b_sqd), multireference=mr, verdict=verdict)
     fn = ("sqd32_result_local.json" if a.local else
-          "sqd32_result_qpu_reused.json" if a.job_id else "sqd32_result_qpu.json")
+          "sqd32_result_qpu_reused.json" if (a.job_id or a.samples) else "sqd32_result_qpu.json")
     np.savez(fn.replace(".json", "_samples.npz"),
              **{lab: np.asarray(bits[lab].get_bitstrings() if hasattr(bits[lab], "get_bitstrings") else bits[lab])
                 for lab in ("R", "TS")})
