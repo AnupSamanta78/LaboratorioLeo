@@ -1,0 +1,32 @@
+LaboratorioLeo Step 4 v1 + Step 5: in-can taurine loss and processing levers
+Monte Carlo n = 100,000; medians with 90% intervals
+
+BASELINE (current practice, calibrated to measured fructoselysine and CML in canned pet foods)
+  Lysine present as fructoselysine (measured):        7.3% (90%: 3.5-15.1%)
+  Taurine/lysine per-molecule ratio, sugar route:     2.7 (90%: 0.3-27.4)
+  Taurine tied up, direct sugar route (Amadori):      17.9% (90%: 1.7-89.3%)
+  Taurine damaged, GO/MGO fragment route (v0):        0.7% (90%: 0.2-3.0%)
+  TOTAL in-can taurine loss:                          18.7% (90%: 2.2-89.4%)
+  Probability the sugar route is the larger one:      99%
+
+SINGLE LEVERS (relative reduction of total taurine loss)
+  Time-temperature: +10 C at equal F0 (HTST)     76%  (56-80%)   total -> 4.4%
+  pH lowered by 0.3                              46%  (24-53%)   total -> 9.9%
+  Reducing sugar halved                          46%  (24-52%)   total -> 9.9%
+  Chelated copper and iron                        3%  (0-8%)   total -> 18.2%
+
+OPTIMISATION (grid: dT 0/5/10 C at equal F0, pH 0/-0.2/-0.3/-0.5, sugar cut 0-70%, chelation)
+  Best five settings:
+   dT +10 C, pH -0.5, sugar -70%, chelation on  -> total 0.4% (90%: 0.0-4.4%); reduction 98% (95-98%)
+   dT +10 C, pH -0.5, sugar -70%, chelation off -> total 0.4% (90%: 0.0-4.5%); reduction 98% (95-98%)
+   dT +10 C, pH -0.3, sugar -70%, chelation on  -> total 0.7% (90%: 0.1-7.0%); reduction 96% (92-97%)
+   dT +10 C, pH -0.5, sugar -50%, chelation on  -> total 0.7% (90%: 0.1-7.1%); reduction 96% (92-97%)
+   dT +10 C, pH -0.3, sugar -70%, chelation off -> total 0.7% (90%: 0.1-7.2%); reduction 96% (92-97%)
+  Moderate recipe (+5 C at equal F0, pH -0.2, reducing sugar -30%, chelated minerals):
+   total 4.1% (90%: 0.4-36.9%); reduction 78% (59-82%)
+
+Practical limits (not modelled): HTST is limited by heat penetration to the can centre (works best
+for thin profiles, pouches, or agitated retorts); pH must stay well above 4.6 (low-acid canning rules
+unchanged) and within palatability; reducing sugar comes mostly from starch/vegetable ingredients and
+affects texture and colour. Absolute losses are uncertain by a factor of ~10; relative reductions are
+robust because the same uncertain inputs appear in baseline and lever scenarios.

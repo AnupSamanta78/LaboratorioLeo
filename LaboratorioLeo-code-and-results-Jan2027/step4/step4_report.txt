@@ -1,0 +1,18 @@
+LaboratorioLeo Step 4 v0: in-can taurine loss through the metal-sugar-carbonyl route
+Monte Carlo n = 200,000
+
+Lysine converted to CML+CEL (measured CML, assumed CEL/CML): 0.147% (90%: 0.056-0.387%)
+  of which from free GO/MGO (assumed 30-100%):            0.091% (90%: 0.030-0.273%)
+Taurine permanently damaged, GO/MGO route (central):     0.68% (90%: 0.15-2.98%)
+Taurine, upper bound (all CML+CEL from free GO/MGO):     1.10% (90%: 0.28-4.35%)
+
+Levers (reduction of the GO/MGO-route damage, median and 90% interval):
+  Time-temperature: +10 C hold at equal F0 (HTST)         77%  (75-79%)
+  pH lowered by 0.3 units                                 57%  (51-64%)
+  Reducing sugar halved                                   47%  (41-54%)
+  Chelate copper and iron (e.g. chelated minerals)        19%  (5-33%)
+  All four combined                                       96%  (94-97%)
+
+Separate, NOT computed: direct sugar (Amadori-type) route for taurine
+  Lysine present as fructoselysine in canned foods (measured): 7.3% (90%: 3.5-15.0%)
+  Taurine IF it behaved like lysine with the same x7.5 advantage: 42% (90%: 15-85%)  <- a what-if bound, not a prediction

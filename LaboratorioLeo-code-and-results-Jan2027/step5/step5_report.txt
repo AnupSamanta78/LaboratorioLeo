@@ -1,0 +1,29 @@
+LaboratorioLeo Step 5: optimising processing conditions (rate model v1 + Step 5 levers)
+Monte Carlo samples per evaluation: 5,000 (common random numbers); objective = weighted, normalised
+  taurine 1.0, lysine blocked 0.5, CML 0.5 (1.00 = current practice; lower is better)
+
+BASELINE: T 121 C, F0 8 min (hold 8.2 min), pH 6.6, sugar 100%, moisture 78%, normal headspace, inorganic minerals, no antioxidant
+  taurine loss 18.8% (90%: 2.3-90.2%); lysine blocked 7.5%; CML 37 mg/kg DM
+
+=== FULL box: T 115-130, F0 6-12, pH 6.0-6.6, sugar 0.3-1.0, w 74-82; O2/chel/aox on-off ===
+Bayesian optimisation (60 evaluations, 4 s): objective 0.009
+Random search (6,000 evaluations, 2 s): objective 0.017  -> BO within -43.2% using 1% of the evaluations
+BO optimum: T 130.0 C, F0 6.0 min (hold 0.8 min), pH 6.00, sugar 30%, moisture 82.0%, headspace vacuum/N2, minerals chelated, antioxidant yes
+  taurine loss: 0.2% (90%: 0.0-2.4%); reduction 99% (97-99%)
+  lysine blocked: 0.1% (90%: 0.0-0.1%); reduction 99% (99-99%)
+  CML: 0 mg/kg DM; reduction 100% (99-100%)
+  One lever at a time (best value, objective):  T 130 -> 0.27; F0 6 -> 0.76; pH 6 -> 0.24; sugar 0.3 -> 0.32; w 82 -> 0.79; O2 0 -> 0.93; chel 1 -> 0.93; aox 1 -> 0.96
+
+=== MODERATE box: T 118-126, F0 6-10, pH 6.3-6.6, sugar 0.6-1.0, w 76-80; O2/chel/aox on-off ===
+Bayesian optimisation (60 evaluations, 6 s): objective 0.083
+Random search (6,000 evaluations, 2 s): objective 0.117  -> BO within -29.1% using 1% of the evaluations
+BO optimum: T 126.0 C, F0 6.0 min (hold 1.9 min), pH 6.30, sugar 60%, moisture 80.0%, headspace vacuum/N2, minerals chelated, antioxidant yes
+  taurine loss: 1.8% (90%: 0.2-19.4%); reduction 90% (79-92%)
+  lysine blocked: 0.6% (90%: 0.3-1.3%); reduction 92% (91-93%)
+  CML: 2 mg/kg DM; reduction 96% (94-97%)
+  One lever at a time (best value, objective):  T 126 -> 0.49; F0 6 -> 0.76; pH 6.3 -> 0.50; sugar 0.6 -> 0.62; w 80 -> 0.89; O2 0 -> 0.93; chel 1 -> 0.93; aox 1 -> 0.96
+
+Constraint checks: F0 >= 6 min everywhere (bounds); starch gelatinisation complete at all settings
+(all temperatures >> 100 C, moisture >= 74%). Not modelled: heat penetration to the can centre (high T
+with short holds needs thin packs, pouches or agitated retorts), palatability, texture, colour, cost.
+Total run time 14 s
